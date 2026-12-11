@@ -1,347 +1,316 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <script src="https://kit.fontawesome.com/46c049acbd.js" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/typed.js@2.0.15/dist/typed.umd.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="img/logo.png">
-    <title>John Alyson</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Alyson — Back-End Developer</title>
+  <meta name="description" content="John Alyson, back-end developer (PHP, Laravel, SQL) based in Brazil, focused on applied AI and agents.">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta property="og:title" content="John Alyson — Back-End Developer">
+  <meta property="og:description" content="PHP, Laravel, SQL and applied AI.">
+  <meta property="og:image" content="assets/img/john.webp">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    // aplica o tema salvo antes de pintar a página (evita piscar)
+    try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="load">
-        <img src="img/loading.gif" alt="loading">
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__logo">John Alyson</a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav__right">
+        <div class="lang" role="group" aria-label="Language" data-active="en">
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang__btn" data-lang="pt" aria-pressed="false">PT</button>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+        <a href="cv/index.html" class="nav__cv" data-cv-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+          <span data-i18n="nav.cv">CV</span>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
-    <main id="main">
-        <div id="container-first">
-            <header>
-                <a href="https://johnalysonn.github.io/portfolio/" class="element-animation-logo"><img src="img/logo.png" alt="logo"></a>
-        
-                <ul id="navbar"  class="mt-auto">
-                    <li><a href="#" style="--i:1;" id="active" class="element-animation">Home</a></li>
-                    <li><a href="#container-about" style="--i:1.05;" class="element-animation">About Me</a></li>
-                    <li><a href="#container-portfolio" style="--i:1.1;" class="element-animation">Portfolio</a></li>
-                    <li><a href="#container-skills" style="--i:1.15;" class="element-animation">Skills</a></li>
-                    <li><a href="#footer" style="--i:1.2;" class="element-animation">Contact</a></li>
+  </header>
 
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__kicker reveal" data-i18n="hero.kicker">Back-end developer</p>
+          <h1 class="hero__title reveal">John Alyson</h1>
+          <p class="hero__lead reveal" data-i18n="hero.lead">
+            I build reliable back-end systems with PHP, Laravel and SQL, and I'm currently focused on
+            applied AI: agents, LLMs and automations that solve real problems.
+          </p>
+
+          <div class="hero__actions reveal">
+            <a href="cv/index.html" class="btn btn--primary" data-cv-open data-i18n="hero.cv">View CV</a>
+            <a href="#contact" class="btn btn--link">
+              <span data-i18n="hero.contact">Get in touch</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="portrait">
+            <img src="assets/img/john.webp" alt="John Alyson" width="820" height="952" fetchpriority="high" draggable="false">
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="hero__meta reveal">
+          <div>
+            <dt data-i18n="meta.focus.k">Currently</dt>
+            <dd data-i18n="meta.focus.v">Exploring applied AI &amp; agents</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.base.k">Based in</dt>
+            <dd data-i18n="meta.base.v">Maracanaú, Brazil</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.open.k">Availability</dt>
+            <dd><span class="dot" aria-hidden="true"></span><span data-i18n="meta.open.v">Open to remote or hybrid</span></dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.links.k">Elsewhere</dt>
+            <dd class="hero__links">
+              <a href="https://github.com/johnalysonn" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://linkedin.com/in/john-alyson" target="_blank" rel="noopener">LinkedIn</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container split">
+        <header class="split__head reveal">
+          <p class="label" data-i18n="about.label">About</p>
+        </header>
+        <div class="split__body">
+          <h2 class="section__title reveal" data-i18n="about.title">Curious by nature, back-end by choice.</h2>
+          <div class="prose reveal">
+            <p data-i18n="about.p1">
+              I started at technical school and quickly realized that programming was the part that held my attention:
+              building something from scratch that solves a real problem and makes someone's day easier. Since then,
+              back-end has been home: business rules, databases, architecture and everything that makes a system work
+              well behind the screen.
+            </p>
+            <p data-i18n="about.p2">
+              I like to understand the problem before writing the first line, to write code other people can read, and
+              to keep solutions simple enough to grow. I use Linux every day and I'm always trying out some new tool.
+            </p>
+            <p data-i18n="about.p3">
+              Right now I'm focused on applied AI. I want to be on the side that builds with it: agents that use tools,
+              LLMs connected to data and business rules, and a solid back-end making sure everything stays secure and
+              reliable.
+            </p>
+          </div>
+
+          <ol class="principles reveal">
+            <li>
+              <span class="principles__n">01</span>
+              <h3 data-i18n="about.c1.t">Understand first</h3>
+              <p data-i18n="about.c1.d">Good code starts with a good question about the problem and about who will use it.</p>
+            </li>
+            <li>
+              <span class="principles__n">02</span>
+              <h3 data-i18n="about.c2.t">Simple that scales</h3>
+              <p data-i18n="about.c2.d">Clear, well-organized solutions over clever ones nobody can maintain.</p>
+            </li>
+            <li>
+              <span class="principles__n">03</span>
+              <h3 data-i18n="about.c3.t">Always learning</h3>
+              <p data-i18n="about.c3.d">Today it's applied AI and agents. Tomorrow, the next interesting problem.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <div class="container split">
+        <header class="split__head reveal">
+          <p class="label" data-i18n="exp.label">Experience &amp; education</p>
+        </header>
+        <div class="split__body">
+          <h2 class="section__title reveal" data-i18n="exp.title">From technical school to back-end and AI.</h2>
+
+          <ol class="timeline">
+            <li class="tl reveal">
+              <p class="tl__date" data-i18n="tl.now.date">Now</p>
+              <div class="tl__body">
+                <h3 data-i18n="tl.now.t">Applied AI &amp; agents</h3>
+                <p class="tl__org" data-i18n="tl.now.o">Independent study</p>
+                <p data-i18n="tl.now.d">AI agents, tool use, prompt engineering and spec-driven development. Claude and Cursor are part of my daily workflow, always with technical review of the generated code.</p>
+              </div>
+            </li>
+
+            <li class="tl reveal">
+              <p class="tl__date" data-i18n="tl.mba.date">Oct 2026 — Present</p>
+              <div class="tl__body">
+                <h3 data-i18n="tl.mba.t">MBA in Software Engineering</h3>
+                <p class="tl__org" data-i18n="tl.mba.o">University of São Paulo (USP/ESALQ)</p>
+                <p data-i18n="tl.mba.d">Full scholarship (100%).</p>
+              </div>
+            </li>
+
+            <li class="tl tl--main reveal">
+              <p class="tl__date" data-i18n="tl.job.date">Oct 2023 — Present</p>
+              <div class="tl__body">
+                <h3 data-i18n="tl.job.t">PHP Developer · Back-End</h3>
+                <p class="tl__org" data-i18n="tl.job.o">Municipal Department of Education of Maracanaú (SEDUC)</p>
+                <p data-i18n="tl.job.d">School management system that centralizes the city's education data: 120+ schools, around 41,000 students per year and 20+ modules.</p>
+                <ul class="tl__list">
+                  <li data-i18n="tl.job.l1">Co-led the full upgrade from Laravel 5.1 to 13 and PHP 5.6 to 8.3, with 50–100% performance gains and refactoring across all 20+ modules.</li>
+                  <li data-i18n="tl.job.l2">Wrote and optimized complex SQL queries and critical reports in PostgreSQL, cutting response times and database load.</li>
+                  <li data-i18n="tl.job.l3">Built asynchronous queues and jobs (Laravel Queues) for reports and batch routines without blocking users.</li>
+                  <li data-i18n="tl.job.l4">Delivered new modules end to end: business rules, database, back-end and interface.</li>
+                  <li data-i18n="tl.job.l5">Helped evolve the architecture with a modular structure, layered design and the Repository Pattern.</li>
                 </ul>
-                <div id="menu-icon" class="" >
-                    <span id="rotate1"></span>
-                    <span id="bar"></span>
-                    <span id="rotate2"></span>
-                </div>
-            </header>
-            <div id="container-first-info">
-                <div id="box-message">
-                    <div id="container-message">
-                        <div id="info-container">
-                            <h3 class="element-animation-info p-1 text-black">Hi, how are you?</h3>
-                            <h2 class="element-animation-info p-1 text-black">My name is <span id="name">John Alyson</span></h2>
-                            <h3 class="element-animation-info p-1 text-black">I'm a <span class="multiple-text"></span></h3>
-                        </div>
-                        <div id="container-social-input">
-                            <div id="social-container">
-                                <a class="element-animation" target="_blank" style="--i:1;" href="https://www.linkedin.com/in/john-alyson-989bb623a/"><i id="linkedin" class='bx bxl-linkedin'></i></a>
-                                <a class="element-animation" target="_blank" style="--i:1.05;" href="https://www.instagram.com/john_alysonn/"><i id="insta" class='bx bxl-instagram-alt'></i></a>
-                                <a class="element-animation" target="_blank" style="--i:1.1;" href="https://github.com/johnalysonn"><i id="github" class='bx bxl-github'></i></a>
-                            </div>
-                            <div id="button-container">
-                                <a id="btn"href="#container-about">More About Me</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id="box-photo">
-                    <img src="img/foto.png" alt="Minha foto">
-                </div>
-            </div>
-        </div>
-        <div id="container-about">
-            <div id="container-title-about">
-                <fieldset>
-                    <legend>
-                        About Me
-                    </legend>
-                </fieldset>
-            </div>
-            <div id="about-info">
-                <div id="container-about-img" >
-                    <img src="img/foto-about.png" alt="John Alyson" data-aos="fade-right" data-aos-duration="800">
-                </div>
-                <div id="container-about-text">
-                    <div id="box-about-text">
-                        <p data-aos="fade-left" data-aos-duration="500">
-                            Ei, galera! Eu sou o John Alyson, tenho 18 anos, sou técnico de informática e atualmente estou cursando Análise e Desenvolvimento de Sistemas. Sabe, eu simplesmente amo programar! É como se eu estivesse criando algo do zero, uma obra de arte que pode resolver problemas e tornar a vida das pessoas mais fácil.
-                        </p>
-                        <p data-aos="fade-left" data-aos-duration="800">
-                            A cada nova tecnologia que aprendo, sinto uma emoção incrível, um misto de empolgação e desafio. É como se eu estivesse descobrindo um novo mundo, com novas possibilidades e limites a serem ultrapassados, a programação é muito mais do que um trabalho, é uma paixão, um hobby e um estilo de vida. Estou animado para seguir minha carreira na área de tecnologia e ver onde isso me levará!
-                        </p>
-                    </div>
-                    <div id="container-button-about">
-                        <a id="btn"href="cv/curriculo.pdf" download="cv/curriculo.pdf">Download CV</a>
-                        <a id="btn-github"target="_blank" href="https://github.com/johnalysonn"><i class='bx bxl-github'></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="section-custom-border1"></div>
-        <div id="container-portfolio">
-            <div id="container-content">
-                <div id="box-text">
-                    <p>Projects</p>
-                </div>
-                <div id="box-content-main">
-                    <div id="container-text">
-                        <div id="box-portfolio-text">
-                            <div id="portfolio-text">
-                                <div id="div-port" >
-                                    <p data-aos="fade-down" data-aos-duration="1100">p</p>
-                                    <p data-aos="fade-down" data-aos-duration="900">o</p>
-                                    <p data-aos="fade-down" data-aos-duration="600">r</p>
-                                    <p data-aos="fade-down" data-aos-duration="300">t</p>
-                                </div>
-                                <div id="div-folio">
-                                    <p data-aos="fade-up" data-aos-duration="300" data-aos-delay="1000">f</p>
-                                    <p data-aos="fade-up" data-aos-duration="600" data-aos-delay="1000">ó</p>
-                                    <p data-aos="fade-up" data-aos-duration="900" data-aos-delay="1000">l</p>
-                                    <p data-aos="fade-up" data-aos-duration="1100" data-aos-delay="1000">i</p>
-                                    <p data-aos="fade-up" data-aos-duration="1200" data-aos-delay="1000">o</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="box-projects">
-                        <div id="projects-models">
-                            <ul>
-                                <li class="all ativo">All</li>
-                                <li class="systems">Systems</li>
-                                <li class="websites">Web Sites</li>
-                                <li class="landingpages">Landing Pages</li>
-                            </ul>
-                        </div>
-                        <div id="projects-armazenamento">
-                            <ul>
-                                <li id="system" class="main-list ativo">
-                                    <img src="img/projects/homeschool.png" alt="Simulação ensino EAD">
-                                    <div id="box-info-project">
-                                        <div id="info">
-                                            <h3>HomeSchool</h3>
-                                            <p>Sistema completo que simula o ensino à distância.</p>
-                                        </div>
-                                        <div id="technologies">
-                                            <ul>
-                                                <li><i class='bx bxl-html5'></i></li>
-                                                <li><i class='bx bxl-css3'></i></li>
-                                                <li><i class='bx bxl-javascript'></i></li>
-                                                <li><i class="fa-brands fa-laravel"></i></li>
-                                                <li><i class='bx bxl-bootstrap b'></i></li>
-                                            </ul>
-                                        </div>
-                                        <div id="button-project">
-                                            <a href="https://github.com/johnalysonn/homeschool"><i id="github" class='bx bxl-github'></i></a>
-                                            <label><i class='bx bx-play off' ></i></label>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li id="system" class="main-list ativo">
-                                    <img src="img/projects/library-crud.png" alt="Crud de livros">
-                                    <div id="box-info-project">
-                                        <div id="info">
-                                            <h3>Library-Crud</h3>
-                                            <p>Crud básico de livros utilizando do FrameWork Laravel</p>
-                                        </div>
-                                        <div id="technologies">
-                                            <ul>
-                                                <li><i class='bx bxl-html5'></i></li>
-                                                <li><i class='bx bxl-bootstrap b'></i></li>
-                                                <li><i class='bx bxl-javascript'></i></li>
-                                                <li><i class="fa-brands fa-laravel"></i></li>
-                                            </ul>
-                                        </div>
-                                        <div id="button-project">
-                                            <a href="https://github.com/johnalysonn/library-crud"><i id="github" class='bx bxl-github'></i></a>
-                                            <label><i class='bx bx-play off' ></i></label>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li id="system" class="main-list ativo">
-                                    <img src="img/projects/userboard.png" alt="UserBoard">
-                                    <div id="box-info-project" style="color: white;">
-                                        <div id="info">
-                                            <h3>UserBoard</h3>
-                                            <p id="long-text">Crud de usuários e sistema de autenticação utilizando de ajax para tratar o resultado de requisições assíncronas</p>
-                                        </div>
-                                        <div id="technologies">
-                                            <ul>
-                                                <li><i class='bx bxl-html5'></i></li>
-                                                <li><i class='bx bxl-bootstrap b'></i></li>
-                                                <li><i class='bx bxl-javascript'></i></li>
-                                                <li><i class="fa-brands fa-laravel"></i></li>
-                                            </ul>
-                                        </div>
-                                        <div id="button-project">
-                                            <a href="https://github.com/johnalysonn/UserBoard"><i id="github" class='bx bxl-github' style="color: white;"></i></a>
-                                            <label><i class='bx bx-play off' ></i></label>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li id="system" class="main-list ativo">
-                                    <img src="img/projects/todo-list.png" alt="UserBoard">
-                                    <div id="box-info-project" style="color: white;">
-                                        <div id="info">
-                                            <h3>Todo-List</h3>
-                                            <p id="long-text">Sistema de gerenciamento de tarefas, gerenciando-as por meio de requisições ajax.</p>
-                                        </div>
-                                        <div id="technologies">
-                                            <ul>
-                                                <li><i class='bx bxl-html5'></i></li>
-                                                <li><i class='bx bxl-css3'></i></li>
-                                                <li><i class='bx bxl-bootstrap b'></i></li>
-                                                <li><i class='bx bxl-javascript'></i></li>
-                                                <li><i class="fa-brands fa-laravel"></i></li>
-                                            </ul>
-                                        </div>
-                                        <div id="button-project">
-                                            <a href="https://github.com/johnalysonn/todo-list"><i id="github" class='bx bxl-github' style="color: white;"></i></a>
-                                            <label><i class='bx bx-play off' ></i></label>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li id="website" class="main-list ativo">
-                                    <img src="img/projects/calculator.png" alt="Calculadora">
-                                    <div id="box-info-project" style="color: white;">
-                                        <div id="info">
-                                            <h3>Calculadora</h3>
-                                            <p>Calculadora virtual com as quatro operações básicas</p>
-                                        </div>
-                                        <div id="technologies">
-                                            <ul>
-                                                <li><i class='bx bxl-html5'></i></li>
-                                                <li><i class='bx bxl-css3'></i></li>
-                                                <li><i class='bx bxl-javascript'></i></li>
-                                            </ul>
-                                        </div>
-                                        <div id="button-project">
-                                            <a href="https://github.com/johnalysonn/calculator"><i id="github" class='bx bxl-github' style="color: white;"></i></a>
-                                            <a target="_blank" href="https://johnalysonn.github.io/calculator-simulator/calculator/"><i class='bx bx-play on' ></i></a>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li id="landingpage" class="main-list ativo">
-                                    <img src="img/projects/ui-builder.png" alt="UI Builder">
-                                    <div id="box-info-project" style="color: white;">
-                                        <div id="info">
-                                            <h3>UI Builder</h3>
-                                            <p>Landing page de uma empresa de construção de design</p>
-                                        </div>
-                                        <div id="technologies">
-                                            <ul>
-                                                <li><i class='bx bxl-html5'></i></li>
-                                                <li><i class='bx bxl-css3'></i></li>
-                                                <li><i class='bx bxl-bootstrap b'></i></li>
-                                            </ul>
-                                        </div>
-                                        <div id="button-project">
-                                            <a href="https://github.com/johnalysonn/ui-builder"><i id="github" class='bx bxl-github' style="color: white;"></i></a>
-                                            <a target="_blank" href="https://johnalysonn.github.io/ui-builder"><i class='bx bx-play on' ></i></a>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="section-custom-border2">
-        </div>
-        <div id="container-skills">
-            <div id="box-text">
-                <p>What I do</p>
-            </div>
-            <div id="container-skills-content">
-                <div id="box-skills">
-                    <div id="box-text-skills">
-                        <label>Skills</label>
-                    </div>
-                    <div id="skills">
-                        <div>
-                            <i class='bx bxl-html5'></i>
-                            <label>html 5</label>
-                        </div>
-                        <div>
-                            <i class='bx bxl-css3'></i>
-                            <label>css 3</label>
-                        </div>
-                        <div>
-                            <i class='bx bxl-javascript'></i>
-                            <label>js</label>
-                        </div>
-                        <div id="box-laravel">
-                            <i class="fa-brands fa-laravel" style="overflow: hidden;"></i>
-                            <label>laravel</label>
-                        </div>
-                        <div>
-                            <i class='bx bxs-data'></i>
-                            <label>mysql</label>
-                        </div>
-                        <div>
-                            <i class='bx bxl-git'></i>
-                            <label>git</label>
-                        </div>
-                        <div>
-                            <i class='bx bxl-bootstrap'></i>
-                            <label>bootstrap</label>
-                        </div>
-                        <div>
-                            <i class='bx bxl-figma' ></i>
-                            <label>figma</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="footer">
-            <div id="container-info-footer">
-                <div>
-                    <img src="img/logo-footer.png" alt="Logo" title="Logo">
-                </div>
-                <div id="container-data-social">
-                    <div class="list-info" id="box-datas">
-                        <p>contact me</p>
-                        <ul>
-                            <li><i class='bx bx-envelope'></i>johnalyson6633@gmail.com</li>
-                            <li><i class='bx bx-phone'></i>+55 (85) 982103822</li>
-                        </ul>
-                    </div>
-                    <div class="list-info">
-                        <p>social</p>
-                        <ul>
-                            <li>
-                                <a target="_blank" href="https://www.linkedin.com/in/john-alyson-989bb623a/"><i id="linkedin" class='bx bxl-linkedin'></i></a>
-                            </li>
-                            <li>
-                                <a target="_blank" href="https://www.instagram.com/john_alysonn/"><i id="insta" class='bx bxl-instagram-alt'></i></a>
-                            </li>
-                            <li>
-                                <a target="_blank" href="https://github.com/johnalysonn"><i id="github" class='bx bxl-github'></i></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
+              </div>
+            </li>
 
-    <script defer src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" integrity="sha384-rOA1PnstxnOBLzCLMcre8ybwbTmemjzdNlILg8O7z1lUkLXozs4DHonlDtnE7fpc" crossorigin="anonymous"></script>
-    <script src="script.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
+            <li class="tl reveal">
+              <p class="tl__date">2023 — 2025</p>
+              <div class="tl__body">
+                <h3 data-i18n="tl.ads.t">Associate Degree in Systems Analysis and Development</h3>
+                <p class="tl__org" data-i18n="tl.ads.o">UNOPAR · Completed</p>
+              </div>
+            </li>
+
+            <li class="tl reveal">
+              <p class="tl__date">2020 — 2022</p>
+              <div class="tl__body">
+                <h3 data-i18n="tl.tec.t">Technical Degree in Computer Science</h3>
+                <p class="tl__org" data-i18n="tl.tec.o">Escola Profª Luiza de Teodoro Vieira · Pacatuba, Brazil</p>
+                <p data-i18n="tl.tec.d">Where it all started.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="section" id="stack">
+      <div class="container split">
+        <header class="split__head reveal">
+          <p class="label">Stack</p>
+        </header>
+        <div class="split__body">
+          <h2 class="section__title reveal" data-i18n="stack.title">Tools I work with.</h2>
+
+          <dl class="stack reveal">
+            <div>
+              <dt>Back-end</dt>
+              <dd>PHP · Laravel · Eloquent · REST APIs · Queues &amp; Jobs · Filament</dd>
+            </div>
+            <div>
+              <dt data-i18n="stack.data">Data</dt>
+              <dd>PostgreSQL · MySQL · <span data-i18n="stack.data.v">Query optimization · Data modeling</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="stack.ai">Applied AI</dt>
+              <dd><span data-i18n="stack.ai.v">Agents · Tool use · Prompt engineering · Spec-driven development</span> · Claude · Cursor</dd>
+            </div>
+            <div>
+              <dt>Infra</dt>
+              <dd>Docker · Linux · Redis · MinIO / S3 · GitHub Actions · CI/CD</dd>
+            </div>
+            <div>
+              <dt>Front-end</dt>
+              <dd>Vue.js · JavaScript · Blade · HTML · CSS</dd>
+            </div>
+            <div>
+              <dt data-i18n="stack.quality">Practices</dt>
+              <dd>PHPUnit · Pest · SOLID · Clean Code · Design Patterns · Code review · Scrum</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <p class="label reveal" data-i18n="contact.label">Contact</p>
+        <h2 class="contact__title reveal" data-i18n="contact.title">Let's build something<br>that actually works.</h2>
+        <p class="contact__sub reveal" data-i18n="contact.sub">Open to remote or hybrid opportunities in back-end and applied AI.</p>
+
+        <a href="mailto:johnalyson6633@gmail.com" class="contact__mail reveal">johnalyson6633@gmail.com</a>
+
+        <ul class="contact__links reveal">
+          <li><a href="https://linkedin.com/in/john-alyson" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/johnalysonn" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://wa.me/5585982103822" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="cv/index.html" data-cv-open data-i18n="contact.cv">CV</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">2026</span> John Alyson Lima de Queiroz</span>
+      <a href="#home" data-i18n="footer.top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ================= RÉSUMÉ MODAL ================= -->
+  <dialog class="cv-modal" id="cvModal" aria-labelledby="cvModalTitle">
+    <div class="cv-modal__box">
+      <header class="cv-modal__bar">
+        <div class="cv-modal__title" id="cvModalTitle" data-i18n="cv.title">CV</div>
+        <div class="cv-modal__actions">
+          <button type="button" class="cv-btn" id="cvPrint" data-i18n-attr="title:cv.print">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></svg>
+            <span data-i18n="cv.print">Print</span>
+          </button>
+          <a href="cv/index.html" target="_blank" rel="noopener" class="cv-btn" id="cvNewTab" data-i18n-attr="title:cv.tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            <span data-i18n="cv.tab">New tab</span>
+          </a>
+          <a href="cv/curriculo-john-alyson.pdf" download class="cv-btn cv-btn--primary" data-i18n-attr="title:cv.download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span data-i18n="cv.download">Download PDF</span>
+          </a>
+          <button type="button" class="cv-btn cv-btn--icon" id="cvClose" data-i18n-attr="aria-label:cv.close;title:cv.close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+      <iframe class="cv-modal__frame" id="cvFrame" title="CV"></iframe>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,60 +1,46 @@
-# Portfólio
-Portifólio profissional construído com as seguintes tecnologias:
-* HTML
-* CSS
-* JS
+# Portfólio — John Alyson
 
-Alguns efeitos são construídos com o uso de bibliotecas, como o efeito de escrita e o efeito de animação ao rolar a página, sendo elas a seguir:
-- AOS (Animate on Scroll): <a href="https://github.com/michalsnik/aos">Ver mais</a>
-- Typed: <a href="https://github.com/mattboldt/typed.js">Ver mais</a>
+Portfólio pessoal de John Alyson, desenvolvedor back-end (PHP, Laravel, SQL) com foco atual em IA aplicada e agentes.
 
-Este projeto é baseado em cinco sessões de informações, sendo elas:
-* HOME
-* ABOUT ME
-* PORTFÓLIO
-* WHAT I DO
-* FOOTER
+**Acesse:** https://johnalysonn.github.io/portfolio/
 
-#### HOME
-Página inicial, cuja função é dar a primeira introdução de uma futura apresentação minha, há nela alguns efeitos, sendo alguns infinitos e outros não, feitos com CSS puro.
+## Seções
 
-![John Alyson - Google Chrome 2023-06-13 11-04-44](https://github.com/johnalysonn/portfolio/assets/104682781/1f473672-ea14-41df-9fdc-e4d4f652a0e4)
+- **Home**: apresentação com foto recortada e uma linha de informações (foco atual, localização, disponibilidade, links)
+- **About**: quem sou e como gosto de trabalhar
+- **Experience & education**: timeline com experiência profissional e formação
+- **Stack**: tecnologias agrupadas por área
+- **Contact**: e-mail, LinkedIn, GitHub, WhatsApp e currículo
+- **Currículo** (`cv/index.html`): visualização do currículo no navegador (modal no site ou página própria), com opções de imprimir, abrir o PDF e baixar
 
-#### ABOUT ME
-Sessão que possui função de relatar um pouco mais sobre mim.
+## Idiomas
 
-![image](https://github.com/johnalysonn/portfolio/assets/104682781/6e1ee6ba-b78d-4d32-acaf-b37042122084)
+O site abre em inglês e pode ser trocado para português pelo seletor EN/PT no menu. A escolha fica salva no navegador.
+Os textos em inglês estão no próprio `index.html`; as traduções em português ficam no objeto `PT` do `script.js`.
 
-#### PORTFÓLIO
-Essa parte do projeto exibirá alguns projetos desenvolvidos por mim, sendo eles para práticar a política das tecnologias ou não. Possuindo um filtro dos projetos para uma melhor organização, sendo separados em:
-* All (Todos os projetos)
-* Systems (Sistemas em geral)
-* Web Sites (Sites web sem se enquadrar como sistema, focando mais na parte visual)
-* Landing Pages (Páginas para divulgar algum produto)
+## Tema
 
-![image](https://github.com/johnalysonn/portfolio/assets/104682781/e4f9085f-a2f5-4554-9826-632708d7ea8a)
+Tema escuro (padrão) e claro, trocados pelo botão de sol/lua no menu. A escolha fica salva no navegador.
+A troca usa a View Transitions API: o novo tema é revelado por um círculo que nasce no canto superior direito
+e cobre a tela até o canto inferior esquerdo. Em navegadores sem suporte, ou com "reduzir movimento" ativo, a troca é instantânea.
+As cores de cada tema ficam nas variáveis CSS no topo do `style.css`.
 
-#### WHAT I DO
-Exibirá algumas tecnologias que eu tenho conhecimento e utilizei durante minha jornada no mundo da tecnologias
+## Tecnologias
 
-![image](https://github.com/johnalysonn/portfolio/assets/104682781/959c9df3-0120-4904-bb85-07e6013cc471)
+HTML, CSS e JavaScript puros, sem build e sem dependências. Basta abrir o `index.html` ou publicar no GitHub Pages.
 
+- Animações de entrada com `IntersectionObserver`
+- Respeita `prefers-reduced-motion`
+- Responsivo (desktop, tablet e mobile)
+- Fontes: Sora, Inter e JetBrains Mono (Google Fonts)
+- Ícones de tecnologias: [Devicon](https://devicon.dev)
 
-#### FOOTER
-Contendo algumas formas de contato, com telefone, email e redes sociais
+## Estrutura
 
-![image](https://github.com/johnalysonn/portfolio/assets/104682781/21dd7e0c-2570-4f95-a41a-ff16f8babf2f)
-
-#### Loading
-O projeto apresenta uma tela de pre-carregamento com gif personalizado, a função dessa tela é que enquanto ela estar presente, o body, ou seja o corpo do projeto estará em carregamento, carregando imagens e efeitos. Para não haver problemas com os efeitos, optei por utilizar  javascript para adicionar uma classe nos elementos que lhes dará um delay na animação, tal delay será suficiente para o carregamento da página e a exibição dos efeito no momento exato.
-
-![John Alyson - Google Chrome 2023-06-13 11-29-02](https://github.com/johnalysonn/portfolio/assets/104682781/0ad0f48c-3b09-4742-88ad-882f0740dc1d)
-
-<hr>
-
-### Todo o projeto está responsivo, ou seja, ele se adapta de acordo com o dispositivo.
-
-Acessar: <a href="https://johnalysonn.github.io/portfolio/">Check Demo</a>
-
-
-
+```
+index.html
+style.css
+script.js
+assets/img/        foto e favicon
+cv/                visualizador do currículo (index.html) e PDF
+```
